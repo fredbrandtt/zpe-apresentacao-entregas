@@ -4669,6 +4669,401 @@
       text-transform: uppercase;
       color: rgba(255, 255, 255, .4);
     }
+
+    /* ===========================================================
+       BALANÇO DE 1 ANO DE GESTÃO — lauda da Presidência (claro)
+       Card azul com os quatro indicadores; abaixo, o de-para
+       (início → agora) e a carteira. Dados em BALANCO, no script:
+       selos, barras e o detalhe de governança saem dos números.
+       =========================================================== */
+    .bal-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .bal-per {
+      flex: none;
+      text-align: right;
+      padding-bottom: 6px;
+    }
+
+    .bal-per-l {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.4;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: #5f6d87;
+    }
+
+    .bal-per-v {
+      margin-top: 6px;
+      font-family: 'Barlow', sans-serif;
+      font-weight: 500;
+      font-size: 28px;
+      line-height: 1;
+      color: var(--blue);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .slide>.pad>.body.bal-body {
+      margin-top: 26px;
+    }
+
+    /* Card dos indicadores: o mesmo azul do .cpj-hi, com o mapa
+       pontilhado em sangria dentro do card e o grão por cima */
+    .bal-kpis {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 22px 0 18px;
+      border-radius: 18px;
+      background: linear-gradient(168deg, var(--blue) 0%, var(--blue-darkest) 100%);
+      box-shadow: 0 2px 6px rgba(36, 69, 130, .18), 0 18px 40px rgba(36, 69, 130, .18);
+    }
+
+    .bal-kpis>.bal-mapa {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      z-index: 0;
+      width: 100%;
+      max-width: none;
+      max-height: none;
+      transform: translate(-50%, -56%);
+      opacity: .11;
+      pointer-events: none;
+      /* some na base, onde ficam barras e notas */
+      -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 40%, rgba(0, 0, 0, .3) 75%, rgba(0, 0, 0, .2) 100%);
+      mask-image: linear-gradient(180deg, #000 0%, #000 40%, rgba(0, 0, 0, .3) 75%, rgba(0, 0, 0, .2) 100%);
+    }
+
+    .bal-kpi {
+      position: relative;
+      z-index: 1;
+      padding: 0 34px;
+      border-left: 1px solid var(--hair-strong);
+    }
+
+    .bal-kpi:first-of-type {
+      border-left: none;
+    }
+
+    .bal-kpi-l {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 21px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--w-60);
+    }
+
+    .bal-kpi-v {
+      margin-top: 10px;
+      height: 56px;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-family: 'Barlow', sans-serif;
+      font-weight: 500;
+      font-size: 60px;
+      line-height: 56px;
+      letter-spacing: -.03em;
+      color: var(--w-100);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .bal-kpi-v em {
+      font-style: normal;
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: 0;
+      color: var(--w-60);
+    }
+
+    .bal-kpi-v small {
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: 0;
+      color: var(--green);
+    }
+
+    .bal-cmp {
+      margin-top: 12px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .bal-ant {
+      font-size: 17px;
+      line-height: 26px;
+      color: var(--w-80);
+      white-space: nowrap;
+    }
+
+    .bal-ant span {
+      margin-right: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--w-60);
+    }
+
+    .bal-selo {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 600;
+      font-size: 26px;
+      line-height: 26px;
+      color: var(--green);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .bal-barra {
+      margin-top: 12px;
+      height: 8px;
+      border-radius: 99px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, .07);
+    }
+
+    .bal-nota {
+      margin-top: 8px;
+      min-height: 20px;
+      font-size: 15px;
+      line-height: 20px;
+      color: var(--w-60);
+    }
+
+    .bal-leg {
+      display: flex;
+      justify-content: flex-end;
+      gap: 18px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--w-60);
+    }
+
+    .bal-leg i {
+      display: inline-block;
+      width: 14px;
+      height: 6px;
+      margin-right: 8px;
+      border-radius: 99px;
+      vertical-align: middle;
+    }
+
+    .bal-base {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 48px;
+      align-items: stretch;
+    }
+
+    /* De-para: cada linha lê da esquerda para a direita, início → agora.
+       Os dois valores ficam em colunas fixas; o detalhe vai à parte. */
+    .bal-dp-row {
+      display: grid;
+      grid-template-columns: 290px 100px 52px 100px 1fr;
+      align-items: center;
+      padding: 5px 0;
+      border-bottom: 1px solid #e6eaf4;
+    }
+
+    .bal-dp-row:last-child {
+      border-bottom: none;
+    }
+
+    .bal-dp-cab {
+      padding: 0 0 10px;
+      border-bottom: 1px solid rgba(36, 69, 130, .25);
+    }
+
+    .bal-dp-cab>div {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 18px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: #5f6d87;
+    }
+
+    .bal-dp-cab .c {
+      text-align: center;
+    }
+
+    .bal-dp-cab .ago {
+      color: #24651f;
+    }
+
+    .bal-dp-cab .det {
+      padding-left: 24px;
+    }
+
+    .bal-dp-ind {
+      padding-right: 16px;
+      font-family: 'Barlow', sans-serif;
+      font-weight: 600;
+      font-size: 22px;
+      line-height: 1.15;
+      color: var(--blue);
+    }
+
+    .bal-chip {
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      font-family: 'Barlow', sans-serif;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .bal-chip.ini {
+      background: var(--canvas-blue);
+      border: 1px solid rgba(36, 69, 130, .22);
+      font-weight: 500;
+      font-size: 22px;
+      color: var(--ink-soft);
+    }
+
+    .bal-chip.ago {
+      background: var(--blue);
+      font-weight: 600;
+      font-size: 24px;
+      color: #fff;
+    }
+
+    .bal-seta {
+      display: block;
+      width: 30px;
+      height: 14px;
+      margin: 0 auto;
+      overflow: visible;
+    }
+
+    .bal-dp-det {
+      padding-left: 24px;
+      font-size: 17px;
+      line-height: 1.35;
+      color: var(--ink-soft);
+    }
+
+    /* Carteira: um número principal, o pictograma de projetos e dois de apoio */
+    .bal-ct {
+      display: flex;
+      flex-direction: column;
+      padding: 28px 30px 26px;
+      border-radius: 18px;
+      background: var(--canvas);
+      border: 1px solid #dfe5f1;
+      box-shadow: 0 1px 2px rgba(36, 69, 130, .05), 0 6px 20px rgba(36, 69, 130, .05);
+    }
+
+    .bal-ct-l {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 18px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: #5f6d87;
+    }
+
+    .bal-ct-v {
+      margin-top: 12px;
+      font-family: 'Barlow', sans-serif;
+      font-weight: 300;
+      font-size: 76px;
+      line-height: .95;
+      letter-spacing: -.03em;
+      color: var(--blue);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .bal-ct-v em,
+    .bal-ct-sub .v em {
+      margin-right: 8px;
+      font-style: normal;
+      font-size: .4em;
+      font-weight: 500;
+      letter-spacing: 0;
+      color: var(--ink-soft);
+    }
+
+    .bal-ct-v small,
+    .bal-ct-sub .v small {
+      margin-left: 8px;
+      font-size: .4em;
+      font-weight: 500;
+      letter-spacing: 0;
+      color: #24651f;
+    }
+
+    .bal-ct-t {
+      margin-top: 12px;
+      font-size: 18px;
+      line-height: 1.4;
+      color: var(--ink-soft);
+    }
+
+    .bal-pict {
+      display: flex;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .bal-pict i {
+      display: block;
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      background: var(--blue);
+    }
+
+    .bal-ct-sub {
+      margin-top: auto;
+      padding-top: 22px;
+      border-top: 1px solid #dfe5f1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .bal-ct-sub .v {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 300;
+      font-size: 46px;
+      line-height: 1;
+      letter-spacing: -.02em;
+      color: var(--blue);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .bal-ct-sub .l {
+      margin-top: 8px;
+      font-size: 15.5px;
+      line-height: 1.4;
+      color: var(--ink-soft);
+    }
   </style>
 </head>
 
@@ -6275,7 +6670,42 @@
       </section>
 
       <!-- ===================================================
-           SLIDE 25 — ENCERRAMENTO
+           SLIDE 25 — PRESIDÊNCIA: BALANÇO DE 1 ANO DE GESTÃO
+           Entra depois da lista da Presidência (gerada após o
+           slide data-lista="pres"). Conteúdo montado de BALANCO.
+           =================================================== -->
+      <section class="slide s-light grain grain-light" data-bloco="Presidência">
+        <div class="pad pad-center">
+          <div class="bal-head">
+            <div>
+              <p class="eyebrow anim d1">Capítulo 08 · Presidência Rakel Dourado Murad</p>
+              <h2 class="title anim d2" style="margin:12px 0 0;font-size:50px">1 ano de gestão: <strong
+                  style="font-weight:700">a ZPE saiu do papel</strong></h2>
+            </div>
+            <div class="bal-per anim d2">
+              <p class="bal-per-l">Período</p>
+              <p class="bal-per-v" id="balPer">30/10/2025 a 30/10/2026</p>
+            </div>
+          </div>
+
+          <div class="body body-top bal-body" id="balanco">
+            <div class="bal-kpis grain anim d3" id="balKpis">
+              <img class="bal-mapa" src="assets/images/world_dotted_raster.png" alt="" aria-hidden="true">
+            </div>
+            <div class="bal-base">
+              <div class="bal-dp anim d4" id="balDepara"></div>
+              <div class="bal-ct anim d5" id="balCarteira"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="foot anim d6">
+          <span class="foot-note">Balanço de 1 ano de gestão da Presidência.</span>
+        </div>
+      </section>
+
+      <!-- ===================================================
+           SLIDE 26 — ENCERRAMENTO
            =================================================== -->
       <section class="slide capa grain" data-bloco="Encerramento">
         <div class="capa-bg"><img src="assets/images/bg_hero_blue_compressed.jpg" alt="" loading="lazy"></div>
@@ -6957,7 +7387,7 @@
       'Comercial e Marketing', 'Comercial: projetos e CZPE', 'Comercial: bases e prospecção', 'Resumo geral dos projetos', 'Marketing',
       'Administrativo, Financeiro e RI', 'Administrativo e financeiro: entregáveis',
       'Jurídico', 'Jurídico: pareceres', 'Jurídico: normas, ofícios e acordos',
-      'Assessoria da Presidência', 'Presidência: entregáveis',
+      'Assessoria da Presidência', 'Presidência: entregáveis', 'Balanço de 1 ano de gestão',
       'Encerramento'
     ];
     document.querySelectorAll('.slide').forEach((sl, i) => { sl.dataset.titulo = TITULOS[i] || ''; });
@@ -7057,6 +7487,90 @@
           }
         });
       });
+    })();
+
+
+    /* =========================================================
+       BALANÇO DE 1 ANO DE GESTÃO — dados da lauda da Presidência
+       Fonte única do slide. Selos (× e +), larguras das barras e
+       o detalhe de governança são calculados destes números.
+       ========================================================= */
+    const BALANCO = {
+      periodo: { inicio: '30/10/2025', fim: '30/10/2026' },
+      kpis: [
+        { rotulo: 'Investimento aprovado', pre: 'R$', antes: 5.89, agora: 22.93, casas: 2, uni: 'bi', selo: 'razao' },
+        { rotulo: 'Projetos aprovados no CZPE', antes: 1, agora: 4, casas: 0, selo: 'soma',
+          antesNota: '(OIL Group)', nota: 'Na gestão: H2X, 4Wood e Hydeas' },
+        { rotulo: 'Receita contratada', pre: 'R$', antes: 0, agora: 71, casas: 0, uni: 'mi', selo: '1º contrato' },
+        { rotulo: 'Equipe técnica', antes: 3, agora: 20, casas: 0, selo: 'razao' }
+      ],
+      comparativo: [
+        { ind: 'Projetos ZPE Maranhão', antes: '1', agora: '14', det: 'No início, apenas a OIL Group' },
+        { ind: 'Licenças', antes: '0', agora: '3 de 3', det: 'Licença Prévia, Licença de Instalação e anuência do IPHAN' },
+        { ind: 'Contratos assinados', antes: '0', agora: '1', det: 'Primeiro contrato da companhia' },
+        { ind: 'Documentos de governança', antes: '6', agora: '13', det: r => 'Escritos e aprovados: ' + (r.agora - r.antes) + ' novos na gestão' },
+        { ind: 'Execução de obras', antes: '0%', agora: '10%', det: 'Obras iniciadas, com 10% comprovados ao CZPE' },
+        { ind: 'Benchmarking internacional', antes: '0', agora: '3', det: 'Panamá, Alemanha e China' },
+        { ind: 'Benchmarking nacional', antes: '0', agora: '7', det: 'Ceará, Pará, Piauí, Mato Grosso, Brasília, Santos (SP) e Pernambuco' }
+      ],
+      carteira: {
+        principal: { rot: 'Investimento na carteira', pre: 'R$', v: '32,9', uni: 'bi', projetos: 12 },
+        apoio: [
+          { v: '33.739', l: 'empregos previstos na carteira' },
+          { v: '60', uni: 'ha', l: '1ª área cedida (CDRU NexSolar)' }
+        ]
+      }
+    };
+
+    (function montarBalanco() {
+      const kpisEl = document.getElementById('balKpis');
+      if (!kpisEl) return;
+      const B = BALANCO;
+      const NB = ' ';
+      const nf = (n, casas) => n.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas });
+      const valor = o => (o.pre ? '<em>' + o.pre + '</em>' : '') + esc(o.v) + (o.uni ? '<small>' + o.uni + '</small>' : '');
+
+      document.getElementById('balPer').textContent = B.periodo.inicio + ' a ' + B.periodo.fim;
+
+      kpisEl.insertAdjacentHTML('beforeend', B.kpis.map((k, i) => {
+        const antesTxt = (k.pre ? k.pre + NB : '') + nf(k.antes, k.antes % 1 ? k.casas : 0)
+          + (k.uni && k.antes ? NB + k.uni : '') + (k.antesNota ? ' ' + k.antesNota : '');
+        let selo = k.selo;
+        if (k.selo === 'razao') selo = nf(k.agora / k.antes, 1) + '×';
+        if (k.selo === 'soma') selo = '+' + nf(k.agora - k.antes, 0);
+        const pAntes = (k.antes / k.agora * 100).toFixed(2);
+        const ultimo = i === B.kpis.length - 1;
+        const nota = k.nota ? esc(k.nota) : ultimo
+          ? '<span class="bal-leg"><span><i style="background:var(--w-30)"></i>Início</span><span><i style="background:var(--green)"></i>Acréscimo da gestão</span></span>'
+          : '';
+        return '<div class="bal-kpi">'
+          + '<p class="bal-kpi-l">' + esc(k.rotulo) + '</p>'
+          + '<p class="bal-kpi-v">' + (k.pre ? '<em>' + k.pre + '</em>' : '') + nf(k.agora, k.casas) + (k.uni ? '<small>' + k.uni + '</small>' : '') + '</p>'
+          + '<div class="bal-cmp"><p class="bal-ant"><span>Início</span>' + esc(antesTxt) + '</p><p class="bal-selo">' + esc(selo) + '</p></div>'
+          + '<div class="bal-barra"><div class="fill" data-w="100" style="width:100%;background:linear-gradient(90deg,var(--w-30) 0 ' + pAntes + '%,var(--green) ' + pAntes + '% 100%)"></div></div>'
+          + '<p class="bal-nota">' + nota + '</p>'
+          + '</div>';
+      }).join(''));
+
+      const SETA = '<svg class="bal-seta" viewBox="0 0 26 12" aria-hidden="true"><path d="M1 6H23" stroke="rgba(36,69,130,.35)" stroke-width="1.6"/><path d="M18 1.5L24 6L18 10.5" fill="none" stroke="var(--green-deep)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      document.getElementById('balDepara').innerHTML =
+        '<div class="bal-dp-row bal-dp-cab"><div>Indicador</div><div class="c">Início</div><div></div><div class="c ago">Agora</div><div class="det">Detalhe</div></div>'
+        + B.comparativo.map(r => '<div class="bal-dp-row">'
+          + '<div class="bal-dp-ind">' + esc(r.ind) + '</div>'
+          + '<div class="bal-chip ini">' + esc(r.antes) + '</div>'
+          + '<div>' + SETA + '</div>'
+          + '<div class="bal-chip ago">' + esc(r.agora) + '</div>'
+          + '<div class="bal-dp-det">' + esc(typeof r.det === 'function' ? r.det(r) : r.det) + '</div>'
+          + '</div>').join('');
+
+      const cp = B.carteira.principal;
+      document.getElementById('balCarteira').innerHTML =
+        '<p class="bal-ct-l">' + esc(cp.rot) + '</p>'
+        + '<p class="bal-ct-v">' + valor(cp) + '</p>'
+        + '<p class="bal-ct-t">em ' + cp.projetos + ' projetos</p>'
+        + '<div class="bal-pict" aria-hidden="true">' + '<i></i>'.repeat(cp.projetos) + '</div>'
+        + '<div class="bal-ct-sub">' + B.carteira.apoio.map(a =>
+          '<div><p class="v">' + valor(a) + '</p><p class="l">' + esc(a.l) + '</p></div>').join('') + '</div>';
     })();
 
 

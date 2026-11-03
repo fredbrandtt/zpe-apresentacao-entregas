@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**Relatório Gerencial dos Entregáveis — ZPE Maranhão.** A 37-slide deck presenting what each directorate of ZPE Maranhão (Brazilian Special Export Processing Zone) delivered between November 2025 and September 2026: 178 deliverables from five directorates plus 23 from the Assessoria da Presidência (201 in total).
+**Relatório Gerencial dos Entregáveis — ZPE Maranhão.** A 38-slide deck presenting what each directorate of ZPE Maranhão (Brazilian Special Export Processing Zone) delivered between November 2025 and September 2026: 178 deliverables from five directorates plus 23 from the Assessoria da Presidência (201 in total). Slide 37 is the Presidência's "1 ano de gestão" balance (period 30/10/2025 to 30/10/2026), between the Presidência list and the closing slide.
 
 One static HTML file, with no build step, no framework and no runtime dependencies. `playwright` and `pdf-lib` are dev-only, used by the scripts.
 
@@ -74,6 +74,10 @@ Each sector ends with the full list of its deliverables. These slides are **gene
 **Pagination is fixed, not automatic** — it was measured at 1920×1080 with the real fonts. Two runtime guards warn in the console: pages must list groups **in `CAPS` order, without repeats** (groups may be left out) (otherwise numbering jumps between pages), and after `document.fonts.ready` any page whose list overflows its body is reported. If you edit `CAPS` text, run `npm run verificar`; if a page overflows, move groups between pages or add a page.
 
 Slide titles for the index overlay (`G`) live in `TITULOS` for the static slides and are written to `data-titulo` **before** the list is interleaved; generated slides carry their own `data-titulo`. When adding or removing a static slide, update `TITULOS`.
+
+### Balanço de 1 ano de gestão — `BALANCO`
+
+The balance slide (after the Presidência list) is filled by `montarBalanco()` from `BALANCO` in the main `<script>`: four KPIs, the "de-para" table (início → agora) and the carteira card. Its source is the Presidência's onepage, **not** the Relatório Gerencial, so its figures (e.g. R$ 22,93 bi aprovado, 14 projetos) differ from the CZPE and closing slides (R$ 31,2 bi, 12 projetos). Confirm with the client before reconciling. Multipliers (×), sums (+), bar widths and the governance detail are computed from the numbers.
 
 ### Dormant drawer
 
