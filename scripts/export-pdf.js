@@ -11,6 +11,9 @@
  *   GOVERNO=on   força a marca do Governo (equivale a ?governo=on). Sem ela,
  *                vale MOSTRAR_MARCA_GOVERNO do index.html.
  *   DUMP=dir     grava também o JPEG de cada página nessa pasta.
+ *   PAPEL=a3     versão para impressão: A3 paisagem, slide com margem de
+ *                10 mm, rodapé com número da página, JPEG Q=92. Saída
+ *                padrão: Relatorio-Gerencial-Entregaveis-A3.pdf.
  *
  * Cada slide é capturado como imagem, no estado final: reveal concluído,
  * contadores e barras no valor final, vídeos parados num quadro fixo. O
@@ -18,14 +21,15 @@
  * gradientes e vídeo exatamente como na tela.
  */
 const { chromium } = require('playwright');
-const { PDFDocument } = require('pdf-lib');
+const { PDFDocument, StandardFonts, rgb } = require('pdf-lib');
 const http = require('http'), fs = require('fs'), path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const W = 1920, H = 1080;
+const A3 = (process.env.PAPEL || '').toLowerCase() === 'a3';
 const SCALE = parseFloat(process.env.SCALE || '2');
-const QUALITY = parseInt(process.env.Q || '85', 10);
-const OUT = process.argv[2] || path.join(ROOT, 'Relatorio-Gerencial-Entregaveis.pdf');
+const QUALITY = parseInt(process.env.Q || (A3 ? '92' : '85'), 10);
+const OUT = process.argv[2] || path.join(ROOT, A3 ? 'Relatorio-Gerencial-Entregaveis-A3.pdf' : 'Relatorio-Gerencial-Entregaveis.pdf');
 const PORT = 4741;
 // Instante (s) em que cada vídeo de fundo é congelado para a captura
 const VIDEO_T = 1.5;
@@ -107,17 +111,37 @@ const server = http.createServer((req, res) => {
   await browser.close();
   server.close();
 
-  // 960×540 pt = 13,333 × 7,5 pol, o formato widescreen padrão de slides
-  const PW = 960, PH = 540;
   const pdf = await PDFDocument.create();
   pdf.setTitle('Relatório Gerencial dos Entregáveis — ZPE Maranhão');
   pdf.setSubject('Entregáveis das diretorias e da Assessoria da Presidência');
   pdf.setAuthor('ZPE Maranhão');
   pdf.setLanguage('pt-BR');
   pdf.setCreator('scripts/export-pdf.js');
-  for (const buf of shots) {
-    const img = await pdf.embedJpg(buf);
-    pdf.addPage([PW, PH]).drawImage(img, { x: 0, y: 0, width: PW, height: PH });
+  if (A3) {
+    // A3 paisagem (420 × 297 mm). O slide 16:9 ocupa a largura útil, com
+    // margem de 10 mm nas laterais (área não imprimível das impressoras), e
+    // fica centrado na altura. Rodapé discreto na faixa branca de baixo.
+    const MM = 72 / 25.4;
+    const PW = 420 * MM, PH = 297 * MM, MX = 10 * MM;
+    const IW = PW - 2 * MX, IH = IW * H / W, IY = (PH - IH) / 2;
+    const font = await pdf.embedFont(StandardFonts.Helvetica);
+    const cor = rgb(0.42, 0.45, 0.52), FS = 9, FY = IY - 9 * MM;
+    const rotulo = 'Relatório Gerencial dos Entregáveis · ZPE Maranhão';
+    for (let i = 0; i < shots.length; i++) {
+      const img = await pdf.embedJpg(shots[i]);
+      const pg = pdf.addPage([PW, PH]);
+      pg.drawImage(img, { x: MX, y: IY, width: IW, height: IH });
+      pg.drawText(rotulo, { x: MX, y: FY, size: FS, font, color: cor });
+      const num = `${i + 1} / ${shots.length}`;
+      pg.drawText(num, { x: PW - MX - font.widthOfTextAtSize(num, FS), y: FY, size: FS, font, color: cor });
+    }
+  } else {
+    // 960×540 pt = 13,333 × 7,5 pol, o formato widescreen padrão de slides
+    const PW = 960, PH = 540;
+    for (const buf of shots) {
+      const img = await pdf.embedJpg(buf);
+      pdf.addPage([PW, PH]).drawImage(img, { x: 0, y: 0, width: PW, height: PH });
+    }
   }
   fs.writeFileSync(OUT, await pdf.save());
 

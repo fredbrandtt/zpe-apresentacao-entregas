@@ -31,6 +31,7 @@ npm run serve        # python -m http.server 8000
 npm install          # once, for the scripts
 npm run verificar    # all slides × 5 window sizes: clipped text, console, 404s
 npm run pdf          # one 16:9 page per slide → Relatorio-Gerencial-Entregaveis.pdf
+PAPEL=a3 npm run pdf # print version: A3 landscape, 10 mm margin, page numbers → Relatorio-Gerencial-Entregaveis-A3.pdf
 ```
 
 ## Configuration
